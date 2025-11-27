@@ -1,0 +1,8 @@
+-std=c99
+-ggdb
+-Og
+-Wall
+-Wextra
+-Wpedantic
+-I.
+-DPROCGEN_IMPLEMENTATION

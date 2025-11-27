@@ -11,18 +11,25 @@
 int32_t main(void) {
     noise_t noise = noise_init(0);
 
+    int32_t point_x = W/2;
+    int32_t point_y = H/2;
+    int32_t radius = 128;
+
     uint8_t img[W][H] = {0};
     for (int32_t y = 0; y < H; y++) {
         for (int32_t x = 0; x < W; x++) {
-            float value = noise_2d(&noise, x*0.02f, y*0.02f);
-            value = 1.0f - fabsf(value);
+            const float scale = 0.02f;
+            const float warp_str = 16.0f;
 
-            voronoi_t result = voronoi_2d(0, x*0.02f, y*0.02f);
-            value += 1.0 - result.distance;
+            float warp_x = noise_2d(&noise, x*scale, y*scale);
+            float warp_y = noise_2d(&noise, (x+10)*scale, (y-4)*scale);
 
-            value /= 2.0f;
+            int32_t dx = point_x - x + warp_x*warp_str;
+            int32_t dy = point_y - y + warp_y*warp_str;
 
-            img[x][y] = value*255;
+            if (dx*dx + dy*dy < radius*radius) {
+                img[x][y] = 255;
+            }
         }
     }
 
